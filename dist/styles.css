@@ -727,8 +727,7 @@ footer {
 .credits,
 .signoff,
 .social,
-.social a,
-#up {
+.social a {
   display: flex;
   align-items: center;
 }
@@ -747,8 +746,7 @@ footer {
 .social {
   gap: 14px;
 }
-.social a,
-#up {
+.social a {
   border: 2px solid var(--ink);
   background: #fff9ee;
   border-radius: 12px;
@@ -778,18 +776,7 @@ footer p {
 .signoff .brand {
   font-size: 26px;
 }
-.source {
-  margin-left: auto;
-  font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-#up {
-  background: var(--fire);
-  padding: 9px;
-}
-.social a:hover,
-#up:hover {
+.social a:hover {
   background: #ffcf91;
   transform: translateY(-2px);
 }
@@ -814,15 +801,6 @@ footer p {
   }
   .signoff .brand {
     font-size: 22px;
-  }
-  .signoff {
-    gap: 12px;
-  }
-  .source {
-    font-size: 14px;
-  }
-  #up {
-    padding: 6px;
   }
   header .brand {
     font-size: clamp(19px, 5.3vw, 30px);

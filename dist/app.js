@@ -12,11 +12,6 @@ const show = (msg) => {
   $('#notice').textContent = msg
   timer = setTimeout(() => ($('#notice').textContent = ''), 3000)
 }
-$('#up').onclick = () =>
-  window.scrollTo({
-    top: 0,
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-  })
 $('#help').onclick = () => $('dialog').showModal()
 $('#close').onclick = () => $('dialog').close()
 $('dialog a').onclick = () => $('dialog').close()
