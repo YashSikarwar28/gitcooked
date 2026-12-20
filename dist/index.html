@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitCooked — How cooked is your GitHub?</title>
+    <meta
+      name="description"
+      content="Get a personal roast from six months of GitHub contributions, stars and repo habits. Download your report or challenge a friend in Battle Mode."
+    />
+    <link rel="icon" href="fire.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"
+        ><svg class="mark" viewBox="0 0 50 60" aria-hidden="true">
+          <path
+            d="M20 3C31 8 34 16 34 23Q39 22 40 15C57 43 39 57 25 57S-4 45 9 21Q9 27 15 28C15 19 25 17 20 3Z"
+            fill="#ff5007"
+            stroke="black"
+            stroke-width="3.4"
+            stroke-linejoin="round"
+          />
+          <g fill="none" stroke="#100c08" stroke-width="3.2" stroke-linecap="round">
+            <path class="happy" d="M14 36q4-8 8 0m6 0q4-8 8 0M18 43q7 9 14 0" />
+            <path class="grin" d="M17 33v4m15-4v4m-14 7q9 5 16-3" />
+            <path class="mean" d="M13 32l8 5m15-5-8 5m-12 5q9 15 18 0Z" fill="#fff" />
+          </g></svg
+        >GitCooked</a
+      >
+      <nav>
+        <a id="duelLink" href="#battle"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 3l4 1 11 12-2 2L4 7zM14 19l5-5m-2 3 4 4M14 8l4-4 3-1-1 4-4 4m-8 3-5 7m2-8 6 6"
+            /></svg
+          ><span id="duelLabel">Battle Mode</span></a
+        ><button id="help">How it works</button
+        ><a id="example" href="#sample/Savage">Sample roast <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="home">
+      <section>
+        <h1 id="titleSolo">
+          How <span>cooked</span><br /><b
+            >is your GitHub?<svg viewBox="0 0 550 42" aria-hidden="true">
+              <path
+                d="M6 23 Q207 -2 536 16 M72 36 Q212 17 347 27"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="9"
+                stroke-linecap="round"
+              /></svg
+          ></b>
+        </h1>
+        <h1 id="titleBattle" hidden>
+          Who’s <span>more</span><br /><b
+            >cooked?<svg viewBox="0 0 550 42" aria-hidden="true">
+              <path
+                d="M6 23 Q207 -2 536 16 M72 36 Q212 17 347 27"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="9"
+                stroke-linecap="round"
+              /></svg
+          ></b>
+        </h1>
+        <p class="sub">Zero AI. Zero mercy.</p>
+        <form id="lookup">
+          <label class="box handle"
+            ><strong>@</strong
+            ><input
+              id="user"
+              aria-label="GitHub username"
+              placeholder="GitHub username"
+              required
+              maxlength="60"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+          /></label>
+          <label hidden class="box handle" id="other"
+            ><strong>@</strong
+            ><input
+              id="rival"
+              aria-label="Second GitHub username"
+              placeholder="Second GitHub username"
+              required
+              disabled
+              maxlength="60"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+          /></label>
+          <fieldset class="box" aria-label="Roast intensity">
+            <label
+              ><input type="radio" name="heat" value="Friendly" /><span
+                ><svg viewBox="0 0 40 44">
+                  <ellipse cx="20" cy="5" rx="14" ry="3" />
+                  <circle cx="20" cy="26" r="15" />
+                  <path d="M15 22v2m10-2v2m-11 6q6 7 12 0" /></svg
+                >Friendly</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="heat" value="Savage" checked /><span
+                ><svg viewBox="0 0 40 44">
+                  <path
+                    d="M7 18Q2 15 3 6q4 5 11 6a15 15 0 0 1 12 0q7-1 11-6 1 9-4 12a15.5 15.5 0 1 1-26 0Z"
+                  />
+                  <path d="m12 21 4 3m12-3-4 3m-10 6q6 7 12-1" /></svg
+                >Savage</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="heat" value="Brutal" /><span
+                ><svg viewBox="0 0 40 44">
+                  <path d="M11 31a16 16 0 1 1 18 0v6q0 3-3 3H14q-3 0-3-3Zm6 4v5m6-5v5" />
+                  <circle cx="13" cy="21" r="3" fill="currentColor" />
+                  <circle cx="27" cy="21" r="3" fill="currentColor" />
+                  <path d="m19 29 1-2 1 2" /></svg
+                >Brutal</span
+              ></label
+            >
+          </fieldset>
+          <button class="box primary" id="roast">Cook me <span aria-hidden="true">→</span></button>
+          <small>Public data only · No login needed</small>
+          <div id="status" role="status"></div>
+        </form>
+      </section>
+      <div
+        class="scene"
+        role="img"
+        aria-label="A mischievous flame roasting a laptop over a campfire"
+      >
+        <img src="camp.webp" alt="" /><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1536 1024"
+          class="expressions"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="flameSkin">
+              <stop offset=".82" stop-color="#ff5000" />
+              <stop offset="1" stop-color="#ff5000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g transform="rotate(-13 1250 475)">
+            <clipPath id="cheeks">
+              <path d="M1105 392L1185 342H1365L1390 510L1345 595L1160 595L1100 497Z" />
+            </clipPath>
+            <ellipse
+              clip-path="url(#cheeks)"
+              cx="1250"
+              cy="466"
+              rx="181"
+              ry="151"
+              fill="url(#flameSkin)"
+            />
+            <g
+              fill="none"
+              stroke="#120b06"
+              stroke-width="12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g class="friendly">
+                <path d="M1152 459q27-71 59 0m57-3q29-74 63 0" />
+                <path d="M1185 508q55 80 120-6" stroke-width="11" />
+                <path
+                  stroke="#ed3115"
+                  d="M1140 490l-7 13m26-13-7 13m183-17-7 14m27-14-7 14"
+                  stroke-width="7"
+                />
+                <ellipse cx="1240" cy="345" rx="72" ry="16" stroke-width="17" />
+                <ellipse cx="1240" cy="345" rx="72" ry="16" stroke="#ffd736" stroke-width="6" />
+              </g>
+              <g class="brutal">
+                <path
+                  d="M1141 395l83 59q-86 40-83-59zm202 0-83 59q86 40 83-59z"
+                  fill="#fff3d9"
+                  stroke-width="8"
+                />
+                <path d="M1175 427v29m129-29v29" stroke-width="19" />
+                <path
+                  d="M1149 483q95 30 189-2-22 75-88 87-67-2-101-85Z"
+                  fill="#160e08"
+                  stroke-width="8"
+                />
+                <path
+                  d="M1151 485l30 36 8-27 24 23 10-19 21 24 20-24 15 17 17-23 12 24 26-32q-90 28-183 1Z"
+                  fill="#fff5da"
+                  stroke-width="3"
+                />
+                <path d="M1209 550q27-36 79-3-39 30-79 3" fill="#ff4732" stroke-width="4" />
+                <path d="M1139 492q1-13 17-19m176-3q16 5 16 20" stroke-width="7" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </main>
+    <main hidden id="result">
+      <div class="actions">
+        <a id="newLookup" href="#">Cook another</a><button id="pdf">↓ PDF</button
+        ><button id="png">↓ PNG</button><button class="primary" id="share">Share</button>
+      </div>
+      <div class="tones">
+        <div role="group" aria-label="Change roast level">
+          <button>Friendly</button><button>Savage</button><button>Brutal</button>
+        </div>
+        <button id="read">Read as text</button>
+      </div>
+      <article id="reading" hidden></article>
+      <div id="profiles" hidden></div>
+      <small class="zoomtip">Tap the report to zoom</small>
+      <div id="paper" tabindex="0" aria-label="Roast report. Tap to zoom">
+        <canvas width="1600" height="3140"></canvas>
+      </div>
+      <p id="summary" class="sr"></p>
+      <details id="details"></details>
+      <div class="actions bottom">
+        <button id="again">Cook me again</button><button id="copy">Copy link</button>
+      </div>
+    </main>
+    <footer>
+      <div class="credits">
+        <span>Developed by <strong>Yash Sikarwar</strong></span>
+        <div class="social">
+          <a href="https://yash-sikarwar.vercel.app/" target="_blank" rel="noopener noreferrer"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="14" rx="3" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0m-10 1v3" /></svg
+            >Portfolio</a
+          >
+          <a href="https://github.com/YashSikarwar28" target="_blank" rel="noopener noreferrer"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 21v-4c-4-1-6-3-6-7a6 6 0 0 1 2-4L5 2l5 2a12 12 0 0 1 4 0l5-2v4a6 6 0 0 1 2 4c0 4-2 6-6 7v4M9 19Q5 21 3 17l-2-1"
+              /></svg
+            >GitHub</a
+          >
+        </div>
+      </div>
+      <p>
+        <strong>Your commits. Our condolences.</strong> Made for laughs. Don’t take it personally.
+      </p>
+      <div class="signoff">
+        <a href="#" class="brand"><img src="fire.svg" alt="" />GitCooked</a>
+        <a
+          class="source"
+          href="https://github.com/YashSikarwar28/gitcooked"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View source</a
+        >
+        <button id="up" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" /></svg>
+        </button>
+      </div>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2>How it works</h2>
+      <p>
+        Enter a public GitHub username and pick how much heat you can handle. Battle Mode compares
+        two profiles across seven rounds. Each round is worth one point.
+      </p>
+      <p>
+        We read public GitHub stats and repository details. Stars are added across public non-fork
+        repositories. We skip star totals when the list is incomplete. For the six-month calendar we
+        send the public username to github-contributions-api.jogruber.de. Contributions can include
+        commits, reviews, issues and pull requests. Private work stays private. Handwritten jokes
+        are matched to your streaks, projects, stars and audience. No AI. Just for fun.
+      </p>
+      <p>Save the report as a PNG or PDF, or share a link that refreshes the stats when opened.</p>
+      <a class="primary box" href="#sample/Savage">See a sample roast</a>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script src="battle.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
