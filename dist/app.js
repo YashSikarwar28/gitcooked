@@ -663,17 +663,19 @@ async function portrait(p) {
 function evidence(pair) {
   const node = $('#details')
   node.replaceChildren()
+  node.hidden = pair.length !== 2
+  if (node.hidden) return
+
   const el = (tag, text) => {
     const item = document.createElement(tag)
     item.textContent = text
     node.append(item)
   }
-  el('summary', pair.length === 2 ? 'How was this scored?' : 'What did GitCooked check?')
-  if (pair.length === 2)
-    el(
-      'p',
-      'The higher value wins one point per round. A tie or missing value scores nothing for either side. If a follower count may be hidden, that round is skipped. Roast intensity changes the jokes only.',
-    )
+  el('summary', 'How was this scored?')
+  el(
+    'p',
+    'The higher value wins one point per round. A tie or missing value scores nothing for either side. If a follower count may be hidden, that round is skipped. Roast intensity changes the jokes only.',
+  )
   for (const p of pair) {
     const a = activity(p),
       r = p.inventory
