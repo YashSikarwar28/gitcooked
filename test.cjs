@@ -56,6 +56,58 @@ async function run() {
     }
   }
   assert.equal(new Set([5, 10, 15, 20].map(band)).size, 4)
+  // Compare the writing itself. Changing just a handle or a number doesn't count.
+  const normalize = (line) => line.replace(/[\d,.]+/g, '#').replace(/“[^”]+”/g, 'project')
+  const calendar = dates().map((d, i) => (i % 5 ? 1 : 0))
+  const report = (p, level = 'Savage', v = 0) => {
+    const stats = activity(p)
+    return write(p, stats, level, v, scriptFor(p, stats, level, v))
+  }
+  const same = {
+    name: 'same',
+    publicCount: 32,
+    following: 4,
+    calendar,
+    inventory: analyse(Array.from({ length: 32 }, (_, i) => repo(i, i === 1 ? 2 : 0))),
+  }
+  for (const level of levels) {
+    const small = report({ ...same, followers: 7 }, level)
+    const famous = report({ ...same, followers: 230000, following: 0 }, level)
+    assert.notEqual(small.title, famous.title)
+    assert.notEqual(small.closing, famous.closing)
+    assert.notEqual(normalize(small.lines[0]), normalize(famous.lines[0]))
+    const fanbase = { ...same, followers: 60000 }
+    const profiles = [
+      fanbase,
+      { ...fanbase, calendar: calendar.map(() => 0) },
+      { ...fanbase, inventory: null, publicCount: 1100 },
+      { ...fanbase, calendar: calendar.map(() => 2) },
+    ]
+    const openings = profiles.map((p) => normalize(report(p, level).lines[0]))
+    assert.equal(new Set(openings).size, profiles.length)
+    const variants = Array.from({ length: 4 }, (_, v) => report(fanbase, level, v))
+    assert.equal(new Set(variants.map((r) => normalize(r.lines[0]))).size, 4)
+    assert.equal(new Set(variants.map((r) => r.title)).size, 4)
+    for (const p of profiles) {
+      const first = report(p, level)
+      assert.deepEqual(first, report(p, level))
+      assert.equal(new Set(first.lines).size, 4)
+      assert(!/NaN|undefined|Infinity/.test(first.lines.join(' ')))
+      if (!p.inventory) assert(!/\d+ stars?\b/.test(first.lines.join(' ')))
+    }
+  }
+  const boundaries = [9999, 10000, 50000, 100000, 1000000]
+  const headlines = boundaries.map(
+    (followers) => report({ ...same, inventory: null, followers }).title,
+  )
+  assert.equal(new Set(headlines).size, boundaries.length)
+  for (const data of [null, calendar.map((x, i) => (i ? 0 : null))]) {
+    assert.doesNotMatch(
+      report({ ...same, followers: 50000, calendar: data }).lines.join(' '),
+      /no visible contributions in six months/i,
+    )
+  }
+  console.log('Audience size, profile contrasts, repeat roasts and missing data passed')
   const user = { id: 1, public_repos: 101 },
     first = Array.from({ length: 100 }, (_, i) => repo(i, 1))
   assert.equal(
