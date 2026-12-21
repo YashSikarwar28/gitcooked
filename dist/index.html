@@ -10,6 +10,18 @@
     />
     <link rel="icon" href="fire.svg" />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      window.va = window.va || function () {
+        (window.vaq = window.vaq || []).push(arguments)
+      }
+      // Keep GitHub handles in report and battle links out of pageview URLs.
+      window.va('beforeSend', (event) => {
+        const url = new URL(event.url, location.origin)
+        url.hash = ''
+        return { ...event, url: url.href }
+      })
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <header>
